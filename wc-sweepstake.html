@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCMC World Cup 2026 Sweepstake</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #f4f6fb; color: #0a1f44;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 18px 60px; }
+  header.hero {
+    background: linear-gradient(135deg, #0a1f44 0%, #14346e 60%, #1c63d6 100%);
+    color: #fff; border-radius: 16px; padding: 26px 28px; margin-bottom: 18px;
+    box-shadow: 0 6px 24px rgba(10,31,68,.18);
+  }
+  header.hero h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: .2px; }
+  header.hero .sub { opacity: .9; font-size: 14px; }
+  .banner {
+    margin-top: 16px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px; padding: 12px 14px; font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+  }
+  .pill { background: #ffd54a; color: #0a1f44; font-weight: 700; border-radius: 999px; padding: 3px 12px; font-size: 12.5px; }
+  .pill.live { background: #ff5a5f; color: #fff; }
+  .meta { font-size: 12px; opacity: .8; margin-top: 6px; }
+
+  nav.tabs { display: flex; gap: 8px; margin: 4px 0 18px; flex-wrap: wrap; }
+  nav.tabs button {
+    border: 1px solid #d4dbea; background: #fff; color: #0a1f44; font-weight: 600;
+    padding: 9px 16px; border-radius: 10px; cursor: pointer; font-size: 14px;
+  }
+  nav.tabs button.active { background: #0a1f44; color: #fff; border-color: #0a1f44; }
+  section.view { display: none; }
+  section.view.active { display: block; }
+
+  /* group grid */
+  .group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .group-card { background: #fff; border: 1px solid #e3e8f2; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(10,31,68,.05); }
+  .group-card h3 { margin: 0; padding: 12px 14px; background: #0a1f44; color: #fff; font-size: 15px; letter-spacing: .3px; }
+  table { width: 100%; border-collapse: collapse; }
+  table th { font-size: 10.5px; text-transform: uppercase; letter-spacing: .4px; color: #6b7794; text-align: center; padding: 7px 4px; border-bottom: 1px solid #eef1f7; }
+  table th.l { text-align: left; padding-left: 12px; }
+  table td { padding: 8px 4px; font-size: 13px; text-align: center; border-bottom: 1px solid #f1f3f9; }
+  table td.team { text-align: left; padding-left: 12px; white-space: nowrap; }
+  .flag { font-size: 16px; margin-right: 6px; }
+  tr.qual td { background: #f0f8f1; }
+  tr.qual.line td { border-bottom: 2px dashed #57b85f; }
+  tr.out td { color: #b0b6c4; }
+  tr.out .tname { text-decoration: line-through; }
+  .owner { display: inline-block; font-size: 11px; background: #eef2fb; color: #14346e; border-radius: 999px; padding: 1px 8px; margin-left: 6px; font-weight: 600; vertical-align: middle; }
+  .owner.tbd { background: #fff3d6; color: #8a6d00; }
+
+  /* bracket */
+  .bracket-note { background: #fff; border: 1px solid #e3e8f2; border-radius: 12px; padding: 18px; margin-bottom: 14px; font-size: 14px; }
+  .rounds { display: flex; gap: 26px; overflow-x: auto; padding-bottom: 12px; }
+  .round { min-width: 190px; }
+  .round h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: #6b7794; margin: 0 0 10px; }
+  .tie { background: #fff; border: 1px solid #e3e8f2; border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; font-size: 12.5px; box-shadow: 0 1px 4px rgba(10,31,68,.05); }
+  .tie .slot { display: flex; justify-content: space-between; padding: 2px 0; color: #8893a8; }
+  .tie .slot.filled { color: #0a1f44; font-weight: 600; }
+
+  /* leaderboard */
+  .lb { background: #fff; border: 1px solid #e3e8f2; border-radius: 14px; overflow: hidden; }
+  .lb table td { text-align: left; padding-left: 14px; }
+  .lb .stage { font-weight: 700; }
+  .stage-champion { color: #c79a00; } .stage-final { color: #1c63d6; }
+  .stage-out { color: #b0b6c4; }
+  .empty { background: #fff; border: 1px dashed #c9d2e6; border-radius: 14px; padding: 30px; text-align: center; color: #6b7794; }
+  footer { margin-top: 26px; font-size: 12px; color: #8893a8; text-align: center; }
+  .legend { font-size: 12px; color: #6b7794; margin: 4px 0 16px; }
+  .legend span { margin-right: 16px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>⚽ HCMC Office World Cup 2026 Sweepstake 🏆</h1>
+    <div class="sub">48 teams · 48 flags · 1 winning team — run out of <strong>#office_vietnam</strong></div>
+    <div class="banner" id="statusBanner"></div>
+    <div class="meta" id="metaLine"></div>
+  </header>
+
+  <nav class="tabs">
+    <button data-view="groups" class="active">Group Stage</button>
+    <button data-view="bracket">Knockout Bracket</button>
+    <button data-view="leaderboard">Sweepstake Leaderboard</button>
+  </nav>
+
+  <section class="view active" id="view-groups">
+    <div class="legend">
+      <span><span class="dot" style="background:#9fd9a4"></span>Top 2 qualify (auto)</span>
+      <span><span class="dot" style="background:#ffd54a"></span>3rd place — 8 best advance</span>
+      <span><span class="dot" style="background:#d6dae3"></span>Eliminated</span>
+    </div>
+    <div class="group-grid" id="groupGrid"></div>
+  </section>
+
+  <section class="view" id="view-bracket">
+    <div class="bracket-note" id="bracketNote"></div>
+    <div class="rounds" id="rounds"></div>
+  </section>
+
+  <section class="view" id="view-leaderboard">
+    <div id="lbContainer"></div>
+  </section>
+
+  <footer>
+    Auto-updated daily during the tournament · Pure random draw · Built for Jake's office sweepstake.<br>
+    Results sourced from public match data. England to win, obviously. 🏴󠁧󠁢󠁥󠁮󠁧󠁿💔
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   === SWEEPSTAKE DATA START ===
+   This block is updated automatically by the scheduled tasks.
+   - drawComplete: flips to true once the random draw runs.
+   - owner: participant assigned to each team (null until draw).
+   - status: "alive" | "out". played/pts/gd refreshed daily.
+   - knockout: filled once group stage ends.
+   ============================================================ */
+const DATA = {
+  drawComplete: false,
+  drawDeadline: "Wed 17 Jun, 12:35 ICT",
+  lastUpdated: "16 Jun 2026",
+  stage: "Group stage — Matchday 1",
+  groups: {
+    A: [
+      {team:"Mexico", flag:"🇲🇽", owner:null, played:1, pts:3, gd:2, status:"alive"},
+      {team:"South Korea", flag:"🇰🇷", owner:null, played:1, pts:3, gd:1, status:"alive"},
+      {team:"Czechia", flag:"🇨🇿", owner:null, played:1, pts:0, gd:-1, status:"alive"},
+      {team:"South Africa", flag:"🇿🇦", owner:null, played:1, pts:0, gd:-2, status:"alive"}
+    ],
+    B: [
+      {team:"Switzerland", flag:"🇨🇭", owner:null, played:1, pts:1, gd:0, status:"alive"},
+      {team:"Canada", flag:"🇨🇦", owner:null, played:1, pts:1, gd:0, status:"alive"},
+      {team:"Qatar", flag:"🇶🇦", owner:null, played:1, pts:1, gd:0, status:"alive"},
+      {team:"Bosnia & Herzegovina", flag:"🇧🇦", owner:null, played:1, pts:1, gd:0, status:"alive"}
+    ],
+    C: [
+      {team:"Scotland", flag:"🏴󠁧󠁢󠁳󠁣󠁴󠁿", owner:null, played:1, pts:3, gd:1, status:"alive"},
+      {team:"Brazil", flag:"🇧🇷", owner:null, played:1, pts:1, gd:0, status:"alive"},
+      {team:"Morocco", flag:"🇲🇦", owner:null, played:1, pts:1, gd:0, status:"alive"},
+      {team:"Haiti", flag:"🇭🇹", owner:null, played:1, pts:0, gd:-1, status:"alive"}
+    ],
+    D: [
+      {team:"USA", flag:"🇺🇸", owner:null, played:1, pts:3, gd:3, status:"alive"},
+      {team:"Australia", flag:"🇦🇺", owner:null, played:1, pts:3, gd:2, status:"alive"},
+      {team:"Türkiye", flag:"🇹🇷", owner:null, played:1, pts:0, gd:-1, status:"alive"},
+      {team:"Paraguay", flag:"🇵🇾", owner:null, played:1, pts:0, gd:-3, status:"alive"}
+    ],
+    E: [
+      {team:"Germany", flag:"🇩🇪", owner:null, played:1, pts:3, gd:6, status:"alive"},
+      {team:"Ivory Coast", flag:"🇨🇮", owner:null, played:1, pts:3, gd:1, status:"alive"},
+      {team:"Ecuador", flag:"🇪🇨", owner:null, played:1, pts:0, gd:-1, status:"alive"},
+      {team:"Curaçao", flag:"🇨🇼", owner:null, played:1, pts:0, gd:-6, status:"alive"}
+    ],
+    F: [
+      {team:"Japan", flag:"🇯🇵", owner:null, played:1, pts:1, gd:0, status:"alive"},
+      {team:"Netherlands", flag:"🇳🇱", owner:null, played:1, pts:1, gd:0, status:"alive"},
+      {team:"Sweden", flag:"🇸🇪", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Tunisia", flag:"🇹🇳", owner:null, played:0, pts:0, gd:0, status:"alive"}
+    ],
+    G: [
+      {team:"Belgium", flag:"🇧🇪", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Egypt", flag:"🇪🇬", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Iran", flag:"🇮🇷", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"New Zealand", flag:"🇳🇿", owner:null, played:0, pts:0, gd:0, status:"alive"}
+    ],
+    H: [
+      {team:"Cape Verde", flag:"🇨🇻", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Saudi Arabia", flag:"🇸🇦", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Spain", flag:"🇪🇸", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Uruguay", flag:"🇺🇾", owner:null, played:0, pts:0, gd:0, status:"alive"}
+    ],
+    I: [
+      {team:"France", flag:"🇫🇷", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Iraq", flag:"🇮🇶", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Norway", flag:"🇳🇴", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Senegal", flag:"🇸🇳", owner:null, played:0, pts:0, gd:0, status:"alive"}
+    ],
+    J: [
+      {team:"Algeria", flag:"🇩🇿", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Argentina", flag:"🇦🇷", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Austria", flag:"🇦🇹", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Jordan", flag:"🇯🇴", owner:null, played:0, pts:0, gd:0, status:"alive"}
+    ],
+    K: [
+      {team:"Colombia", flag:"🇨🇴", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"DR Congo", flag:"🇨🇩", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Portugal", flag:"🇵🇹", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Uzbekistan", flag:"🇺🇿", owner:null, played:0, pts:0, gd:0, status:"alive"}
+    ],
+    L: [
+      {team:"Croatia", flag:"🇭🇷", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"England", flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Ghana", flag:"🇬🇭", owner:null, played:0, pts:0, gd:0, status:"alive"},
+      {team:"Panama", flag:"🇵🇦", owner:null, played:0, pts:0, gd:0, status:"alive"}
+    ]
+  },
+  // Knockout ties — populated once the group stage concludes.
+  knockout: { R32: [], R16: [], QF: [], SF: [], Final: [], champion: null }
+};
+/* === SWEEPSTAKE DATA END === */
+
+/* ---------- rendering ---------- */
+function renderStatus() {
+  const b = document.getElementById('statusBanner');
+  const m = document.getElementById('metaLine');
+  if (!DATA.drawComplete) {
+    b.innerHTML = '<span class="pill">DRAW PENDING</span> Teams assigned after sign-ups close — <strong>' + DATA.drawDeadline + '</strong>. React to the post to enter!';
+  } else {
+    b.innerHTML = '<span class="pill live">LIVE</span> ' + DATA.stage + ' — every owner is shown against their team below.';
+  }
+  m.textContent = 'Last updated: ' + DATA.lastUpdated + ' · ' + DATA.stage;
+}
+
+function sortGroup(rows) {
+  return [...rows].sort((a,b) => b.pts - a.pts || b.gd - a.gd);
+}
+
+function ownerBadge(o) {
+  if (o) return '<span class="owner">' + o + '</span>';
+  return '<span class="owner tbd">TBD</span>';
+}
+
+function renderGroups() {
+  const grid = document.getElementById('groupGrid');
+  grid.innerHTML = '';
+  Object.keys(DATA.groups).forEach(g => {
+    const rows = sortGroup(DATA.groups[g]);
+    let html = '<div class="group-card"><h3>Group ' + g + '</h3><table>'
+      + '<tr><th class="l">Team</th><th>Owner</th><th>P</th><th>Pts</th><th>GD</th></tr>';
+    rows.forEach((t, i) => {
+      const qual = i < 2 ? 'qual' : '';
+      const line = i === 1 ? 'line' : '';
+      const out = t.status === 'out' ? 'out' : '';
+      html += '<tr class="' + qual + ' ' + line + ' ' + out + '">'
+        + '<td class="team"><span class="flag">' + t.flag + '</span><span class="tname">' + t.team + '</span></td>'
+        + '<td>' + ownerBadge(t.owner) + '</td>'
+        + '<td>' + t.played + '</td><td><strong>' + t.pts + '</strong></td>'
+        + '<td>' + (t.gd > 0 ? '+' + t.gd : t.gd) + '</td></tr>';
+    });
+    html += '</table></div>';
+    grid.innerHTML += html;
+  });
+}
+
+function renderBracket() {
+  const note = document.getElementById('bracketNote');
+  const rounds = document.getElementById('rounds');
+  if (!DATA.knockout.R32.length) {
+    note.innerHTML = '🔒 <strong>Knockout bracket unlocks when the group stage ends.</strong> '
+      + 'Format: top 2 from each of the 12 groups plus the 8 best third-placed teams advance to the Round of 32, '
+      + 'then it’s straight knockout through to the Final. Owners’ teams will appear here as the bracket fills in.';
+    rounds.innerHTML = '';
+    return;
+  }
+  note.innerHTML = '<strong>' + DATA.stage + '</strong>';
+  const order = [['R32','Round of 32'],['R16','Round of 16'],['QF','Quarter-finals'],['SF','Semi-finals'],['Final','Final']];
+  rounds.innerHTML = order.map(([k,label]) => {
+    const ties = DATA.knockout[k] || [];
+    const body = ties.map(t => {
+      const fA = t.a && t.a.win ? 'filled' : (t.a ? 'filled' : '');
+      const fB = t.b && t.b.win ? 'filled' : (t.b ? 'filled' : '');
+      return '<div class="tie">'
+        + '<div class="slot ' + fA + '">' + (t.a ? (t.a.flag + ' ' + t.a.team) : 'TBD') + '<span>' + (t.a && t.a.score != null ? t.a.score : '') + '</span></div>'
+        + '<div class="slot ' + fB + '">' + (t.b ? (t.b.flag + ' ' + t.b.team) : 'TBD') + '<span>' + (t.b && t.b.score != null ? t.b.score : '') + '</span></div>'
+        + '</div>';
+    }).join('');
+    return '<div class="round"><h4>' + label + '</h4>' + body + '</div>';
+  }).join('');
+}
+
+function renderLeaderboard() {
+  const c = document.getElementById('lbContainer');
+  if (!DATA.drawComplete) {
+    c.innerHTML = '<div class="empty">🎲 The draw hasn’t run yet.<br>Once sign-ups close (' + DATA.drawDeadline + ') every participant will appear here, ranked by how far their team has progressed.</div>';
+    return;
+  }
+  // Build owner -> teams list with current stage.
+  const stageRank = { 'Champion':7,'Final':6,'Semi-final':5,'Quarter-final':4,'Round of 16':3,'Round of 32':2,'Group stage':1,'Out':0 };
+  const owners = {};
+  Object.values(DATA.groups).flat().forEach(t => {
+    if (!t.owner) return;
+    (owners[t.owner] = owners[t.owner] || []).push(t);
+  });
+  const rows = Object.entries(owners).map(([name, teams]) => {
+    const best = teams.reduce((acc,t) => Math.max(acc, stageRank[t.stage || (t.status==='out'?'Out':'Group stage')] || 1), 0);
+    return { name, teams, best };
+  }).sort((a,b) => b.best - a.best);
+  let html = '<div class="lb"><table><tr><th class="l">Participant</th><th class="l">Team(s)</th><th class="l">Best run</th></tr>';
+  const rankName = Object.fromEntries(Object.entries(stageRank).map(([k,v]) => [v,k]));
+  rows.forEach(r => {
+    const teamStr = r.teams.map(t => t.flag + ' ' + t.team + (t.status==='out'?' ❌':'')).join('<br>');
+    html += '<tr><td><strong>' + r.name + '</strong></td><td>' + teamStr + '</td><td class="stage">' + (rankName[r.best]||'Group stage') + '</td></tr>';
+  });
+  html += '</table></div>';
+  c.innerHTML = html;
+}
+
+/* tabs */
+document.querySelectorAll('nav.tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('section.view').forEach(v => v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-' + btn.dataset.view).classList.add('active');
+  });
+});
+
+renderStatus();
+renderGroups();
+renderBracket();
+renderLeaderboard();
+</script>
+</body>
+</html>
